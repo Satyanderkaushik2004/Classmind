@@ -26,7 +26,7 @@ VYOM (Virtualized Youth Optimization & Mentorship) provides an immersive, intera
 
 ```mermaid
 graph TD
-    Client[Web Frontend / vyom_single.html] -- WebSocket / REST --> API[FastAPI Server / main.py]
+    Client[Web Frontend / vyom.html] -- WebSocket / REST --> API[FastAPI Server / main.py]
     API --> Store[In-Memory Session Store / store.py]
     Store -- JSON Persistence --> Disk[Disk / data/]
     API --> Sandbox[Code Sandbox / sandbox.py]
@@ -44,17 +44,24 @@ graph TD
 
 1. **Clone the Repository**:
    ```bash
-   git clone https://github.com/Satyanderkaushik2004/VYOM.git
-   cd VYOM
+   git clone https://github.com/Satyanderkaushik2004/Classmind.git
+   cd Classmind
    ```
 
 2. **Configure Python Environment**:
    Ensure Python 3.11+ is installed. Create a virtual environment and install dependencies:
    ```bash
    python -m venv .venv
-   .venv\Scripts\activate
+   .venv\Scripts\activate        # Windows
+   # source .venv/bin/activate   # macOS / Linux
    pip install -r requirements.txt
    ```
+
+3. **Run the Server**:
+   ```bash
+   uvicorn main:app --port 8000
+   ```
+   Then open http://localhost:8000. MongoDB is optional for local use: if it is not reachable, VYOM falls back to an in-memory database, so accounts are lost on restart.
 
 ---
 
@@ -62,7 +69,7 @@ graph TD
 
 Duplicate `.env.example` as `.env` and configure the environment variables:
 ```ini
-PORT=8003
+PORT=8000
 HOST=0.0.0.0
 DEBUG=True
 
@@ -74,9 +81,18 @@ DATA_DIR=data
 SENDGRID_API_KEY=SG.your_api_key_here
 SENDGRID_FROM_EMAIL=vyom7@gmail.com
 
-# Admin Authentication
+# Or send email through Gmail with an App Password
+EMAIL_ADDRESS=your-email@gmail.com
+EMAIL_PASSWORD=your-app-password
+
+# MongoDB (optional for local use)
+MONGO_URI=mongodb://localhost:27017
+MONGO_DB_NAME=vyom_db
+
+# Admin and login security: always set your own values
 ADMIN_USERNAME=admin
-ADMIN_PASSWORD=vyom123
+ADMIN_PASSWORD=choose-a-strong-password
+JWT_SECRET=a-long-random-string
 
 # Google OAuth Config
 GOOGLE_CLIENT_ID=your-google-client-id.apps.googleusercontent.com
